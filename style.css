@@ -1,0 +1,487 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f8;
+    color: #1f2937;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    text-align: center;
+    padding: 70px 20px 45px;
+    background: linear-gradient(135deg, #ffffff, #eef2f7);
+}
+
+.header-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.header-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #6b7280;
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    font-size: clamp(38px, 6vw, 58px);
+    line-height: 1.1;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+}
+
+.header p {
+    font-size: 17px;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   FILTER SECTION
+========================= */
+
+.filter-section {
+    padding: 25px 20px 40px;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    border: 1px solid #d9dee5;
+    background: #ffffff;
+    color: #4b5563;
+
+    padding: 11px 22px;
+
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.filter-btn.active {
+    background: #111827;
+    color: #ffffff;
+    border-color: #111827;
+}
+
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: 0 auto 70px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 24px;
+}
+
+
+/* =========================
+   GALLERY CARD
+========================= */
+
+.gallery-item {
+    position: relative;
+
+    height: 280px;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    background: #ffffff;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-7px);
+
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================
+   IMAGE
+========================= */
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition:
+        transform 0.6s ease,
+        filter 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+    filter: brightness(0.75);
+}
+
+
+/* =========================
+   IMAGE CAPTION
+========================= */
+
+.image-info {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    padding: 35px 20px 20px;
+
+    color: white;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.75)
+    );
+
+    transform: translateY(5px);
+
+    opacity: 0;
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+}
+
+.gallery-item:hover .image-info {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.image-info h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.image-info p {
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+
+/* =========================
+   LIGHTBOX
+========================= */
+
+.lightbox {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.94);
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 1000;
+
+    padding: 30px;
+}
+
+.lightbox.show {
+    display: flex;
+
+    animation: fadeIn 0.3s ease;
+}
+
+#lightbox-img {
+    max-width: 85%;
+    max-height: 82vh;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+
+    animation: zoomIn 0.35s ease;
+}
+
+
+/* =========================
+   LIGHTBOX BUTTONS
+========================= */
+
+.close,
+.prev,
+.next {
+    position: absolute;
+
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+
+    color: white;
+
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.close:hover,
+.prev:hover,
+.next:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: scale(1.08);
+}
+
+.close {
+    top: 25px;
+    right: 30px;
+
+    font-size: 30px;
+}
+
+.prev {
+    left: 30px;
+
+    font-size: 25px;
+}
+
+.next {
+    right: 30px;
+
+    font-size: 25px;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    text-align: center;
+
+    padding: 30px 20px;
+
+    background: #111827;
+
+    color: #ffffff;
+}
+
+.footer p:first-child {
+    font-size: 15px;
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+.footer p:last-child {
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .gallery-item {
+        height: 250px;
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 50px 20px 35px;
+    }
+
+    .header p {
+        font-size: 15px;
+    }
+
+    .filter-section {
+        padding-bottom: 30px;
+    }
+
+    .filter-btn {
+        padding: 9px 16px;
+        font-size: 13px;
+    }
+
+    .gallery {
+        width: 92%;
+
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+
+        margin-bottom: 50px;
+    }
+
+    .gallery-item {
+        height: 260px;
+        border-radius: 15px;
+    }
+
+    /*
+       On mobile, captions stay visible
+       because there is no hover.
+    */
+
+    .image-info {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    #lightbox-img {
+        max-width: 92%;
+        max-height: 75vh;
+    }
+
+    .close {
+        top: 15px;
+        right: 15px;
+    }
+
+    .prev {
+        left: 12px;
+    }
+
+    .next {
+        right: 12px;
+    }
+
+    .footer {
+        padding: 25px 15px;
+    }
+}
+
+
+/* =========================
+   VERY SMALL SCREENS
+========================= */
+
+@media (max-width: 380px) {
+
+    .gallery-item {
+        height: 220px;
+    }
+
+    .filter-btn {
+        padding: 8px 13px;
+    }
+
+    .prev,
+    .next,
+    .close {
+        width: 44px;
+        height: 44px;
+    }
+}
